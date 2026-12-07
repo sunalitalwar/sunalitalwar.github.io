@@ -1,0 +1,142 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import MetroMap from '../components/MetroMap.astro';
+import portrait from '../assets/photos/portrait.jpeg';
+import visitPhoto from '../assets/photos/store-visit.jpg';
+import '../styles/home.css';
+import { brands, bio, cities, contact, INSTAGRAM, reelById, posterOf, services, visit } from '../data';
+
+const first = reelById('isntree');
+const strip = ['sugar', 'sparq', 'sardari-dhaba', 'zeiss', 'myntra2', 'facescanada', 'philips', 'flipkart2'].map(reelById);
+---
+<Base title="Sunali Talwar · Beauty, Fashion & Lifestyle Content Creator, Delhi NCR" description="Instagram Reels, UGC and store & café visits for beauty, fashion and lifestyle brands. Concept, shoot and edit in 3–5 business days.">
+  <a class="skip" href="#hero">Skip to work</a>
+  <header>
+    <a class="lg" href="#hero"><i></i>Sunali Talwar</a>
+    <nav aria-label="Main">
+      <a href="#hero">Work</a><a href="#brands">Brands</a><a href="#visits">Café visits</a><a href="#fares">Services</a><a href="/media-kit/">Media kit</a>
+    </nav>
+    <a class="btn hbook" href="#contact">Book</a>
+    <a class="hig" href={INSTAGRAM} rel="noopener">Instagram</a>
+  </header>
+
+  <main>
+    <section class="hero" id="hero">
+      <div>
+        <h1>Sunali Talwar</h1>
+        <p class="sub">Beauty, fashion, lifestyle and café content from Delhi NCR.<span class="wide"> Pick a line, pick a stop, watch the reel.</span></p>
+        <div class="cta"><a class="btn" href="#contact">Book a collab</a><a class="btn line" href="/media-kit/">Media kit</a></div>
+        <p class="proof">Reels made for Maybelline, Myntra, Flipkart, Amazon, SUGAR and more.</p>
+        <ul class="strip" aria-label="Featured reels">
+          {strip.map((r, i) => (
+            <li><button type="button" data-play={r.id}><img src={posterOf(r)} alt="" width="124" height="220" loading={i < 3 ? 'eager' : 'lazy'} /><span>{r.brand}</span></button></li>
+          ))}
+        </ul>
+        <MetroMap variant="desktop" />
+        <div class="legend" aria-hidden="true">
+          <span><i style="background:#d01865"></i>Beauty line</span><span><i style="background:#2457d6"></i>Fashion line</span><span><i style="background:#087a4c"></i>Lifestyle line</span><span><i style="background:#f2a900"></i>Café line</span><span>Interchange: Sunali</span>
+        </div>
+        <div class="lm"><p class="hint">All the work, by line. Tap a stop.</p><MetroMap variant="mobile" /></div>
+      </div>
+
+      <div class="scrim" id="scrim"></div>
+      <aside class="phone" id="phone" aria-label="Now playing">
+        <div class="scr">
+          <img class="cover" id="pc" src={posterOf(first)} alt="" />
+          <video id="pv" muted loop playsinline preload="none" poster={posterOf(first)}></video>
+        </div>
+        <div class="info">
+          <span class="chip" id="pl">Beauty line</span>
+          <b id="pb">{first.brand}</b>
+          <div class="row">
+            <button class="nx alt" id="prev" type="button">Previous</button>
+            <button class="nx alt" id="sound" type="button" aria-pressed="false">Sound on</button>
+            <button class="nx" id="next" type="button">Next stop</button>
+          </div>
+          <div class="links"><a id="pg" href={first.ig} target="_blank" rel="noopener">Watch on Instagram</a><a class="bk" id="pbook" href="#contact">Book a reel like this</a></div>
+        </div>
+        <button class="x" id="pclose" type="button" aria-label="Close reel">×</button>
+      </aside>
+    </section>
+
+    <section class="rail" id="brands" style="--c:var(--magenta)">
+      <h2>Brands I’ve worked with</h2>
+      <p class="lead">Global beauty houses, K-beauty labels, homegrown Indian brands and the marketplaces they sell on.</p>
+      <ul class="brandlist">{brands.map((b) => <li>{b}</li>)}</ul>
+    </section>
+
+    <section class="rail visit" id="visits">
+      <h2>I come to your store</h2>
+      <p class="lead">Launches, new outlets, salon openings, pop-ups and café menus. Shot the way a guest would see them, delivered in 3–5 days.</p>
+      <div class="g">
+        <div class="ph"><Image src={visitPhoto} alt="Sunali on a terrace at sunset in a denim jacket and red skirt" widths={[400, 640]} sizes="(max-width:820px) 340px, 40vw" /></div>
+        <div>
+          <ul class="vl">{visit.map(([t, d]) => <li><b>{t}</b><span>{d}</span></li>)}</ul>
+          <p class="stops">{cities.join(' · ')}</p>
+          <a class="btn" href="#contact">Book a visit</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="rail fares" id="fares">
+      <h2>What you get</h2>
+      <p class="lead">Rates are shared on request, because every brief is different.</p>
+      <div class="g">
+        <dl>{services.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
+        <div class="tt"><b>3–5 days</b><p>from brief to delivered files.</p>
+          <ol>
+            <li><i></i><span><strong>Send the brief</strong>Product, date, platform</span></li>
+            <li><i></i><span><strong>Concept and shoot</strong>Scripted, shot and edited by me</span></li>
+            <li><i></i><span><strong>Delivery</strong>Usage rights for 1, 3 or 6 months</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="rail about" id="about">
+      <h2>Great style shouldn’t feel out of reach.</h2>
+      <div class="g">
+        <div class="ph"><Image src={portrait} alt="Portrait of Sunali Talwar" widths={[320, 640]} sizes="(max-width:700px) 60vw, 320px" /></div>
+        <div>
+          <p>I bridge the gap between high-end beauty standards and accessible lifestyle choices.</p>
+          <p>{bio}</p>
+          <blockquote>“If your dreams do not scare you, they are not big enough.”</blockquote>
+        </div>
+      </div>
+    </section>
+
+    <section class="rail last" id="contact">
+      <h2>Last stop: your brief.</h2>
+      <p class="lead">Tell me the product, the date and where it runs. I reply within 24 hours.</p>
+      <div class="g">
+        <form id="form" data-email={contact.email} action={contact.formEndpoint} method="post">
+          <input type="hidden" name="_subject" value="New collaboration enquiry from the website" />
+          <label>Name<input name="name" autocomplete="name" required /></label>
+          <label>Brand<input name="brand" autocomplete="organization" required /></label>
+          <label>Email<input name="email" type="email" autocomplete="email" required /></label>
+          <label>What do you need?
+            <select name="need"><option>Instagram Reel</option><option>UGC for paid ads</option><option>Store or café visit</option><option>Something else</option></select>
+          </label>
+          <label>Brief<textarea name="brief" id="brief"></textarea></label>
+          <button class="btn" type="submit">Send enquiry</button>
+          <p data-msg role="status"></p>
+        </form>
+        <div class="direct">
+          <p>Prefer email?</p>
+          <a class="mail" href={`mailto:${contact.email}`}>{contact.email}</a>
+          <a class="btn kitlink" href="/media-kit/">View media kit</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="tabs" id="tabs" aria-label="Sections">
+    <a href="#hero">Map</a><a href="#visits">Visits</a><a href="#fares">Services</a><a href="/media-kit/">Media kit</a><a class="go" href="#contact">Book</a>
+  </nav>
+  <footer><span>© Sunali Talwar</span><a href={INSTAGRAM} rel="noopener">Instagram</a><a href={`mailto:${contact.email}`}>{contact.email}</a></footer>
+
+  <script>
+    import '../scripts/metro';
+  </script>
+</Base>

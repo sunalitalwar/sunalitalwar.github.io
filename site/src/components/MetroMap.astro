@@ -1,0 +1,69 @@
+---
+import { DESKTOP, DESKTOP_HUB, MOBILE, MOBILE_HUB, MOBILE_ROW, COLOR, LABEL } from '../data/map';
+import { reelById, posterOf, srcOf } from '../data';
+
+interface Props { variant: 'desktop' | 'mobile' }
+const { variant } = Astro.props;
+
+const station = (id: string) => {
+  const r = reelById(id);
+  return { r, name: LABEL[id] ?? r.brand, data: { 'data-id': r.id, 'data-brand': LABEL[id] ?? r.brand, 'data-ig': r.ig, 'data-src': srcOf(r), 'data-poster': posterOf(r) } };
+};
+const lines = (name: string): string[] => {
+  if (name.length <= 12) return [name];
+  const w = name.split(' ');
+  const half = Math.ceil(w.length / 2);
+  return [w.slice(0, half).join(' '), w.slice(half).join(' ')];
+};
+---
+{variant === 'desktop' ? (
+  <svg class="map" id="map" viewBox="0 0 760 490" role="group" aria-label="Map of brands by line. Choose a station to watch that reel.">
+    {DESKTOP.map((L, li) => <path class="ln" pathLength="1" d={L.path} stroke={COLOR[L.name]} style={`--d:${li * 0.25}s`} />)}
+    {DESKTOP.map((L, li) => L.stops.map(([id, x, y, dx, dy, anchor], i) => {
+      const { name, data } = station(id);
+      return (
+        <g class="st" style={`--d:${(0.8 + li * 0.25 + i * 0.09).toFixed(2)}s`} tabindex="0" role="button" aria-pressed="false" aria-label={`${name}, ${L.name} line`} data-line={L.name} {...data}>
+          <circle class="halo" cx={x} cy={y} r="14" stroke={COLOR[L.name]} stroke-width="3" />
+          <circle cx={x} cy={y} r="10" />
+          <text x={x + dx} y={y + dy} text-anchor={anchor}>{name}</text>
+        </g>
+      );
+    }))}
+    <g class="hub" style="--d:1.3s" role="link" tabindex="0" aria-label="Sunali Talwar, interchange. Go to booking.">
+      <circle cx={DESKTOP_HUB.x} cy={DESKTOP_HUB.y} r="16" />
+    </g>
+  </svg>
+) : (
+  <svg class="mapm" id="mapm" viewBox={`0 0 390 ${MOBILE_HUB.endY + 35}`} role="group" aria-label="Map of brands by line. Choose a station to watch that reel.">
+    {MOBILE.map((L, li) => <path class="ln" pathLength="1" d={L.path} stroke={COLOR[L.name]} style={`--d:${li * 0.2}s`} />)}
+    <path class="ln" pathLength="1" d={`M${MOBILE_HUB.x},${MOBILE_HUB.y} V${MOBILE_HUB.endY}`} stroke="#14161f" style="--d:.9s" />
+    {MOBILE.map((L, li) => (
+      <>
+        <text class="tt" x={L.side === 'end' ? L.x + 8 : L.x - 8} y="24" text-anchor={L.side} fill={L.name === 'Café' ? '#8a5f00' : COLOR[L.name]}>{L.name}</text>
+        {L.stops.map((id, i) => {
+          const { name, data } = station(id);
+          const y = L.y0 + i * MOBILE_ROW;
+          const tx = L.x + (L.side === 'end' ? -20 : 20);
+          const [a, b] = lines(name);
+          return (
+            <g class="st" style={`--d:${(0.7 + li * 0.15 + i * 0.08).toFixed(2)}s`} tabindex="0" role="button" aria-pressed="false" aria-label={`${name}, ${L.name} line`} data-line={L.name} {...data}>
+              <rect class="hit" x={L.side === 'end' ? L.x - 144 : L.x - 18} y={y - 33} width="162" height="66" />
+              <circle class="halo" cx={L.x} cy={y} r="14" stroke={COLOR[L.name]} stroke-width="3" />
+              <circle cx={L.x} cy={y} r="10" />
+              <text x={tx} y={b ? y - 3 : y + 6} text-anchor={L.side}>{a}{b && <tspan x={tx} dy="19">{b}</tspan>}</text>
+            </g>
+          );
+        })}
+      </>
+    ))}
+    <g class="hub" style="--d:1.3s" role="link" tabindex="0" aria-label="Sunali Talwar, interchange. Go to booking.">
+      <circle cx={MOBILE_HUB.x} cy={MOBILE_HUB.y} r="18" />
+    </g>
+    <text x="222" y={MOBILE_HUB.y + 22} style="font-family:var(--display);font-weight:900;font-size:19px">Sunali</text>
+    <a class="term st" style="--d:1.5s" href="#contact" aria-label="Last stop: book a collab">
+      <rect class="hit" x="170" y={MOBILE_HUB.endY - 28} width="200" height="56" />
+      <circle cx="195" cy={MOBILE_HUB.endY} r="12" />
+      <text x="220" y={MOBILE_HUB.endY + 7}>Last stop: book</text>
+    </a>
+  </svg>
+)}

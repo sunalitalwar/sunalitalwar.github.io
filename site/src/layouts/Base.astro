@@ -1,0 +1,38 @@
+---
+import '@fontsource-variable/red-hat-display';
+import '@fontsource-variable/red-hat-text';
+import '../styles/base.css';
+
+interface Props { title: string; description: string; image?: string; path?: string }
+const { title, description, image = '/assets/portrait.jpeg', path = Astro.url.pathname } = Astro.props;
+const canonical = new URL(path, Astro.site).href;
+const og = new URL(image, Astro.site).href;
+const person = {
+  '@context': 'https://schema.org', '@type': 'Person', name: 'Sunali Talwar', jobTitle: 'Content Creator',
+  description: 'Beauty, fashion and lifestyle content creator based in Delhi NCR.', url: Astro.site?.href,
+  address: { '@type': 'PostalAddress', addressLocality: 'Delhi NCR', addressCountry: 'IN' },
+  sameAs: ['https://www.instagram.com/sunalitalwar', 'https://www.youtube.com/@sunalitalwar8435', 'https://www.threads.net/@sunalitalwar', 'https://www.facebook.com/sunali.talwar'],
+};
+---
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={og} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#14161f" />
+    <script is:inline>document.documentElement.classList.add('js')</script>
+    <script type="application/ld+json" set:html={JSON.stringify(person)} />
+    <slot name="head" />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

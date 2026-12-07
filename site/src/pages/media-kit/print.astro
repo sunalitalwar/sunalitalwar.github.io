@@ -1,0 +1,56 @@
+---
+// A4, two pages, designed for the PDF. Rendered to Sunali-Talwar-Media-Kit.pdf by scripts/make-pdf.mjs.
+import Base from '../../layouts/Base.astro';
+import '../../styles/print.css';
+import { bio, brands, contact, formats, INSTAGRAM, services, stats, statsConfirmed, facts } from '../../data';
+const shown = statsConfirmed ? stats : facts;
+const top = shown.slice(0, 4);
+const rest = shown.slice(4);
+---
+<Base title="Media kit PDF · Sunali Talwar" description="Print layout" path="/media-kit/print/">
+  <meta slot="head" name="robots" content="noindex" />
+  <section class="page p1">
+    <div class="stripes" aria-hidden="true"><i></i><i></i><i></i></div>
+    <header class="hd">
+      <div class="who">
+        <h1>Sunali<br />Talwar</h1>
+        <p class="tag">Beauty, fashion and lifestyle creator in Delhi NCR</p>
+        <p class="yr">Media kit 2026</p>
+      </div>
+      <div class="pic"><img src="/assets/portrait.jpeg" alt="Portrait of Sunali Talwar" /></div>
+    </header>
+    <div class="cols">
+      <section class="m"><h2>Who I am</h2><p>I bridge the gap between high-end beauty standards and accessible lifestyle choices.</p><p>{bio}</p></section>
+      <section class="b"><h2>{statsConfirmed ? 'Audience' : 'The work'}</h2>
+        <dl class="rows">{top.map((s) => <div><dt>{s.label}</dt><dd>{s.value}</dd></div>)}</dl>
+        {rest.length > 0 && <dl class="rows small">{rest.map((s) => <div><dt>{s.label}</dt><dd>{s.value}</dd></div>)}</dl>}
+      </section>
+    </div>
+    <div class="cols">
+      <section class="a"><h2>What I make</h2><ul class="chips">{formats.map((f) => <li>{f}</li>)}</ul></section>
+      <section class="m"><h2>Working together</h2>
+        <dl class="rows"><div><dt>Turnaround</dt><dd>3–5 days</dd></div><div><dt>Usage rights</dt><dd>1, 3 or 6 months</dd></div><div><dt>Store visits</dt><dd>Delhi NCR</dd></div><div><dt>Rates</dt><dd>On request</dd></div></dl>
+      </section>
+    </div>
+    <p class="foot">sunalitalwar.github.io <a href={`mailto:${contact.email}`}>{contact.email}</a></p>
+  </section>
+
+  <section class="page p2">
+    <div class="stripes" aria-hidden="true"><i></i><i></i><i></i></div>
+    <section class="blk b"><h2>Brands I’ve made content for</h2><ul class="brandlist">{brands.map((b) => <li>{b}</li>)}</ul></section>
+    <section class="blk a"><h2>What you get</h2>
+      <dl class="gets">{services.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
+    </section>
+    <section class="blk m"><h2>How booking works</h2>
+      <ol class="route">
+        <li><i></i><strong>Send the brief</strong><span>Product, date, platform</span></li>
+        <li><i></i><strong>Concept and shoot</strong><span>Scripted, shot and edited by me</span></li>
+        <li><i></i><strong>Delivery</strong><span>In 3–5 business days</span></li>
+      </ol>
+    </section>
+    <footer class="end">
+      <div><h2>Last stop: your brief.</h2><p>I reply within 24 hours.</p></div>
+      <dl><div><dt>Email</dt><dd><a href={`mailto:${contact.email}`}>{contact.email}</a></dd></div><div><dt>Instagram</dt><dd><a href={INSTAGRAM}>{INSTAGRAM.replace('https://www.', '')}</a></dd></div><div><dt>Rates</dt><dd>Shared on request</dd></div></dl>
+    </footer>
+  </section>
+</Base>

@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import '../styles/kit.css';
+import { bio, brands, contact, formats, INSTAGRAM, stats, statsConfirmed, facts } from '../data';
+---
+<Base title="Media kit 2026 · Sunali Talwar" description="Audience, formats, turnaround and brands for Sunali Talwar, a beauty, fashion and lifestyle creator in Delhi NCR. Rates on request.">
+  <div class="bar noprint"><a href="/">← Back to portfolio</a><a class="btn" href="/Sunali-Talwar-Media-Kit.pdf" download="Sunali-Talwar-Media-Kit.pdf" data-download style="text-decoration:none">Download PDF</a></div>
+  <article class="sheet">
+    <div class="stripes" aria-hidden="true"><i></i><i></i><i></i></div>
+    <header class="top">
+      <div><h1>Sunali<br />Talwar</h1><p>Beauty, fashion and lifestyle creator in Delhi NCR. Media kit 2026.</p></div>
+      <div class="ph"><img src="/assets/portrait.jpeg" alt="Portrait of Sunali Talwar" width="360" height="450" /></div>
+    </header>
+    <div class="pg">
+      <section class="two"><div class="m"><h2>Who I am</h2><p>{bio}</p></div>
+        <div class="b"><h2>{statsConfirmed ? 'Audience' : 'The work'}</h2><dl class="rows">{(statsConfirmed ? stats : facts).map((s) => <div><dt>{s.label}</dt><dd>{s.value}</dd></div>)}</dl></div></section>
+      <section class="two"><div class="a"><h2>What I make</h2><ul class="chips">{formats.map((f) => <li>{f}</li>)}</ul></div>
+        <div class="m"><h2>Working together</h2><dl class="rows"><div><dt>Turnaround</dt><dd>3–5 days</dd></div><div><dt>Usage rights</dt><dd>1, 3 or 6 months</dd></div><div><dt>Store visits</dt><dd>Delhi NCR</dd></div><div><dt>Rates</dt><dd>On request</dd></div></dl></div></section>
+      <section class="b"><h2>Brands</h2><ul class="brands">{brands.map((b) => <li>{b}</li>)}</ul></section>
+    </div>
+    <footer class="cta"><h2>Last stop: your brief.</h2><p><a href={`mailto:${contact.email}`}>{contact.email}</a><br /><a href={INSTAGRAM} rel="noopener">{INSTAGRAM.replace('https://www.', '')}</a></p></footer>
+  </article>
+  <script>
+    // Static hosts can't force a download header, so fetch the file and save it as a blob.
+    document.querySelectorAll<HTMLAnchorElement>('a[data-download]').forEach((a) => {
+      a.addEventListener('click', async (e) => {
+        e.preventDefault();
+        try {
+          const res = await fetch(a.href);
+          if (!res.ok) throw new Error(String(res.status));
+          const url = URL.createObjectURL(await res.blob());
+          const tmp = document.createElement('a');
+          tmp.href = url;
+          tmp.download = a.getAttribute('download') ?? 'download.pdf';
+          document.body.append(tmp);
+          tmp.click();
+          tmp.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+        } catch {
+          window.location.href = a.href;
+        }
+      });
+    });
+  </script>
+</Base>
